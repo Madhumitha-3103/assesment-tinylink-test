@@ -1,0 +1,18 @@
+<% layout('layout') -%>
+
+<section>
+  <h2>All short links</h2>
+  <table>
+    <thead><tr><th>Short</th><th>Long URL</th><th>Clicks</th><th>Created</th></tr></thead>
+    <tbody>
+    <% rows.forEach(r => { %>
+      <tr>
+        <td><a href="<%= base %>/<%= r.code %>"><%= base %>/<%= r.code %></a></td>
+        <td><a href="<%= r.long_url %>" target="_blank"><%= r.long_url.length>80 ? r.long_url.slice(0,80)+'…' : r.long_url %></a></td>
+        <td><%= r.clicks %></td>
+        <td><%= new Date(r.created_at).toLocaleString() %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</section>
